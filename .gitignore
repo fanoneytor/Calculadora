@@ -1,15 +1,54 @@
+# Build y compilación
 *.iml
-.gradle
+.gradle/
+/build
+/app/build
+**/build/
 /local.properties
+local.properties
+
+# Android Studio / IDEA
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
-/build
+/.idea/*.xml
+.idea/inspectionProfiles/
+.idea/misc.xml
+!/.idea/codeStyles/
+!/.idea/runConfigurations/
+
+# Compilación Kotlin/Java
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.ctxt
+.mtj.tmp/
+hs_err_pid*
+replay_pid*
+
+# Salidas de compilación Android
+*.apk
+*.ap_
+*.aab
+*.dex
+*.so
+output.json
 /captures
-.externalNativeBuild
-.cxx
-local.properties
+.externalNativeBuild/
+.cxx/
+
+# Gradle
+!gradle-wrapper.jar
+.gradle/
+**/out/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*~
