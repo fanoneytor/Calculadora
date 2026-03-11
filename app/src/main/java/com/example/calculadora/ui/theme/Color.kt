@@ -10,6 +10,7 @@ val ExpressionText = Color(0xFFB3B3B3)
 val ButtonNumber = Color(0xFF333333)
 val ButtonNumberPressed = Color(0xFF505050)
 val ButtonFunction = Color(0xFFA5A5A5)      // AC, +/-, %
+val ButtonFunctionPressed = Color(0xFFD0D0D0)
 val ButtonFunctionText = Color(0xFF000000)
 val ButtonOperator = Color(0xFFFE9500)      // ÷, ×, -, +, =
 val ButtonOperatorPressed = Color(0xFFFFB84D)

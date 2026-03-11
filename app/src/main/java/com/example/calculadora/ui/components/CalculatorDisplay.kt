@@ -14,11 +14,6 @@ import androidx.compose.ui.unit.sp
 import com.example.calculadora.ui.theme.DisplayText
 import com.example.calculadora.ui.theme.ExpressionText
 
-/**
- * Pantalla de la calculadora.
- * - Línea secundaria (arriba, pequeña): la operación completada (ej. "9×9 =").
- * - Línea principal (abajo, grande): mientras se calcula muestra la cuenta; al pulsar = muestra el resultado.
- */
 @Composable
 fun CalculatorDisplay(
     secondaryLine: String,

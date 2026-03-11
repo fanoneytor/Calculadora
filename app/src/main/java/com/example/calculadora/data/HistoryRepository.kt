@@ -4,12 +4,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 
-/**
- * Guarda y carga el historial de operaciones (persistido entre sesiones, como en la calculadora del iPhone).
- */
 class HistoryRepository(context: Context) {
 
-    private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val prefs: SharedPreferences =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun getHistory(): List<HistoryEntry> {
         val raw = prefs.getString(KEY_HISTORY, "") ?: ""
@@ -28,7 +26,9 @@ class HistoryRepository(context: Context) {
         current.add(0, HistoryEntry(expression, result))
         val trimmed = current.take(MAX_ENTRIES)
         prefs.edit {
-            putString(KEY_HISTORY, trimmed.joinToString(SEPARATOR) { "${it.expression}$ENTRY_SEP${it.result}" })
+            putString(
+                KEY_HISTORY,
+                trimmed.joinToString(SEPARATOR) { "${it.expression}$ENTRY_SEP${it.result}" })
         }
     }
 

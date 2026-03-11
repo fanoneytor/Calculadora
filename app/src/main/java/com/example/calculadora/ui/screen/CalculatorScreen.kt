@@ -21,18 +21,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.calculadora.data.HistoryRepository
 import com.example.calculadora.domain.CalculatorEngine
 import com.example.calculadora.ui.components.CalcButton
 import com.example.calculadora.ui.components.CalculatorDisplay
 import com.example.calculadora.ui.components.HistoryIcon
 import com.example.calculadora.ui.components.HistorySheet
+import com.example.calculadora.ui.theme.ButtonFunction
+import com.example.calculadora.ui.theme.ButtonFunctionPressed
+import com.example.calculadora.ui.theme.ButtonFunctionText
 import com.example.calculadora.ui.theme.ButtonNumber
+import com.example.calculadora.ui.theme.ButtonNumberPressed
+import com.example.calculadora.ui.theme.ButtonOperator
+import com.example.calculadora.ui.theme.ButtonOperatorPressed
+import com.example.calculadora.ui.theme.ButtonOperatorText
 import com.example.calculadora.ui.theme.CalculatorBackground
 import com.example.calculadora.ui.theme.DisplayText
-import com.example.calculadora.ui.theme.ButtonOperator
-import com.example.calculadora.ui.theme.ButtonOperatorText
 
 @Composable
 fun CalculatorScreen() {
@@ -58,7 +62,8 @@ fun CalculatorScreen() {
         shouldResetDisplay = false
         // Actualizar línea de expresión: "prev op current"
         if (pendingOperation != null && previousValue != null) {
-            expressionLine = "${formatForDisplay(previousValue!!)} ${pendingOperation!!} $displayValue"
+            expressionLine =
+                "${formatForDisplay(previousValue!!)} ${pendingOperation!!} $displayValue"
         }
     }
 
@@ -121,7 +126,8 @@ fun CalculatorScreen() {
             else -> displayValue.dropLast(1)
         }
         if (pendingOperation != null && previousValue != null) {
-            expressionLine = "${formatForDisplay(previousValue!!)} ${pendingOperation!!} $displayValue"
+            expressionLine =
+                "${formatForDisplay(previousValue!!)} ${pendingOperation!!} $displayValue"
         }
     }
 
@@ -191,61 +197,134 @@ fun CalculatorScreen() {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(buttonSpacing)
         ) {
-            CalcButton(text = "⌫", color = ButtonNumber, modifier = Modifier.weight(1f)) { onBackspace() }
-            CalcButton(text = "AC", color = ButtonNumber, modifier = Modifier.weight(1f)) { onClear() }
-            CalcButton(text = "%", color = ButtonNumber, modifier = Modifier.weight(1f)) { onPercent() }
+            CalcButton(
+                text = "⌫",
+                color = ButtonFunction,
+                textColor = ButtonFunctionText,
+                colorPressed = ButtonFunctionPressed,
+                modifier = Modifier.weight(1f)
+            ) { onBackspace() }
+            CalcButton(
+                text = "AC",
+                color = ButtonFunction,
+                textColor = ButtonFunctionText,
+                colorPressed = ButtonFunctionPressed,
+                modifier = Modifier.weight(1f)
+            ) { onClear() }
+            CalcButton(
+                text = "%",
+                color = ButtonFunction,
+                textColor = ButtonFunctionText,
+                colorPressed = ButtonFunctionPressed,
+                modifier = Modifier.weight(1f)
+            ) { onPercent() }
             CalcButton(
                 text = "÷",
                 color = ButtonOperator,
                 textColor = ButtonOperatorText,
+                colorPressed = ButtonOperatorPressed,
                 modifier = Modifier.weight(1f),
                 onClick = { onOperator("÷") }
             )
         }
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = spacing),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = spacing),
             horizontalArrangement = Arrangement.spacedBy(buttonSpacing)
         ) {
-            CalcButton(text = "7", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("7") }
-            CalcButton(text = "8", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("8") }
-            CalcButton(text = "9", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("9") }
+            CalcButton(
+                text = "7",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("7") }
+            CalcButton(
+                text = "8",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("8") }
+            CalcButton(
+                text = "9",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("9") }
             CalcButton(
                 text = "×",
                 color = ButtonOperator,
                 textColor = ButtonOperatorText,
+                colorPressed = ButtonOperatorPressed,
                 modifier = Modifier.weight(1f),
                 onClick = { onOperator("×") }
             )
         }
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = spacing),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = spacing),
             horizontalArrangement = Arrangement.spacedBy(buttonSpacing)
         ) {
-            CalcButton(text = "4", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("4") }
-            CalcButton(text = "5", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("5") }
-            CalcButton(text = "6", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("6") }
+            CalcButton(
+                text = "4",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("4") }
+            CalcButton(
+                text = "5",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("5") }
+            CalcButton(
+                text = "6",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("6") }
             CalcButton(
                 text = "−",
                 color = ButtonOperator,
                 textColor = ButtonOperatorText,
+                colorPressed = ButtonOperatorPressed,
                 modifier = Modifier.weight(1f),
                 onClick = { onOperator("−") }
             )
         }
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = spacing),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = spacing),
             horizontalArrangement = Arrangement.spacedBy(buttonSpacing)
         ) {
-            CalcButton(text = "1", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("1") }
-            CalcButton(text = "2", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("2") }
-            CalcButton(text = "3", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("3") }
+            CalcButton(
+                text = "1",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("1") }
+            CalcButton(
+                text = "2",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("2") }
+            CalcButton(
+                text = "3",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("3") }
             CalcButton(
                 text = "+",
                 color = ButtonOperator,
                 textColor = ButtonOperatorText,
+                colorPressed = ButtonOperatorPressed,
                 modifier = Modifier.weight(1f),
                 onClick = { onOperator("+") }
             )
@@ -253,16 +332,35 @@ fun CalculatorScreen() {
 
         // Fila 5: ±, 0, coma, =
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = spacing),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = spacing),
             horizontalArrangement = Arrangement.spacedBy(buttonSpacing)
         ) {
-            CalcButton(text = "±", color = ButtonNumber, modifier = Modifier.weight(1f)) { onToggleSign() }
-            CalcButton(text = "0", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit("0") }
-            CalcButton(text = ",", color = ButtonNumber, modifier = Modifier.weight(1f)) { onDigit(".") }
+            CalcButton(
+                text = "±",
+                color = ButtonFunction,
+                textColor = ButtonFunctionText,
+                colorPressed = ButtonFunctionPressed,
+                modifier = Modifier.weight(1f)
+            ) { onToggleSign() }
+            CalcButton(
+                text = "0",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit("0") }
+            CalcButton(
+                text = ",",
+                color = ButtonNumber,
+                colorPressed = ButtonNumberPressed,
+                modifier = Modifier.weight(1f)
+            ) { onDigit(".") }
             CalcButton(
                 text = "=",
                 color = ButtonOperator,
                 textColor = ButtonOperatorText,
+                colorPressed = ButtonOperatorPressed,
                 modifier = Modifier.weight(1f),
                 onClick = { onEquals() }
             )

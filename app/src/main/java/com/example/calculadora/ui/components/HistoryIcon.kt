@@ -10,9 +10,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/**
- * Icono de historial (reloj con flecha), mismo símbolo que la calculadora del iPhone.
- */
 @Composable
 fun HistoryIcon(
     modifier: Modifier = Modifier,
