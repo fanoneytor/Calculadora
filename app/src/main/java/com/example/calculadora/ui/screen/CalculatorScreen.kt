@@ -1,27 +1,38 @@
 package com.example.calculadora.ui.screen
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.calculadora.data.HistoryRepository
 import com.example.calculadora.domain.CalculatorEngine
 import com.example.calculadora.ui.components.CalcButton
 import com.example.calculadora.ui.components.CalculatorDisplay
+import com.example.calculadora.ui.components.HistoryIcon
+import com.example.calculadora.ui.components.HistorySheet
 import com.example.calculadora.ui.theme.ButtonNumber
+import com.example.calculadora.ui.theme.CalculatorBackground
+import com.example.calculadora.ui.theme.DisplayText
 import com.example.calculadora.ui.theme.ButtonOperator
 import com.example.calculadora.ui.theme.ButtonOperatorText
-import com.example.calculadora.ui.theme.CalculatorBackground
 
 @Composable
 fun CalculatorScreen() {
@@ -30,6 +41,12 @@ fun CalculatorScreen() {
     var pendingOperation by remember { mutableStateOf<String?>(null) }
     var shouldResetDisplay by remember { mutableStateOf(false) }
     var expressionLine by remember { mutableStateOf("") }
+    var history by remember { mutableStateOf<List<HistoryRepository.HistoryEntry>>(emptyList()) }
+    var showHistorySheet by remember { mutableStateOf(false) }
+
+    val context = LocalContext.current
+    val repo = remember { HistoryRepository(context.applicationContext) }
+    LaunchedEffect(Unit) { history = repo.getHistory() }
 
     fun onDigit(digit: String) {
         displayValue = when {
@@ -68,6 +85,8 @@ fun CalculatorScreen() {
             val result = CalculatorEngine.calculate(prev, current, op)
             expressionLine = "${formatForDisplay(prev)} $op ${formatForDisplay(current)} ="
             displayValue = CalculatorEngine.formatResult(result)
+            repo.addEntry(expressionLine, displayValue)
+            history = repo.getHistory()
             previousValue = null
             pendingOperation = null
         }
@@ -110,18 +129,59 @@ fun CalculatorScreen() {
     val secondaryLine = if (showResult) expressionLine else ""
     val mainLine = if (showResult) displayValue else (expressionLine.ifEmpty { displayValue })
 
+    if (showHistorySheet) {
+        HistorySheet(
+            history = history,
+            onDismiss = { showHistorySheet = false },
+            onEntryClick = { entry ->
+                displayValue = entry.result
+                expressionLine = ""
+                shouldResetDisplay = true
+                showHistorySheet = false
+            },
+            onClearHistory = {
+                repo.clearHistory()
+                history = emptyList()
+                showHistorySheet = false
+            }
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(CalculatorBackground)
             .padding(12.dp),
-        horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.Bottom
+        horizontalAlignment = Alignment.End
     ) {
-        CalculatorDisplay(
-            secondaryLine = secondaryLine,
-            mainLine = mainLine
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .padding(8.dp)
+                    .size(44.dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { showHistorySheet = true },
+                contentAlignment = Alignment.Center
+            ) {
+                HistoryIcon(size = 26.dp, color = DisplayText)
+            }
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.Bottom
+        ) {
+            CalculatorDisplay(
+                secondaryLine = secondaryLine,
+                mainLine = mainLine
+            )
+        }
 
         val spacing = 12.dp
         val buttonSpacing = 12.dp

@@ -15,6 +15,12 @@ val ButtonOperator = Color(0xFFFE9500)      // ÷, ×, -, +, =
 val ButtonOperatorPressed = Color(0xFFFFB84D)
 val ButtonOperatorText = Color(0xFFFFFFFF)
 
+// Panel de historial (estilo iPhone, con transparencia)
+val HistorySheetBackground = Color(0xE61C1C1E)  // ~90% opacidad
+val HistorySheetHandle = Color(0xFF5A5A5C)
+val HistorySheetDivider = Color(0x802C2C2E)     // semi-transparente
+val HistorySheetCloseButton = Color(0xCC3A3A3C) // ~80% opacidad
+
 // Tema original (por si se usan en otros sitios)
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
