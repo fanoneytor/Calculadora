@@ -73,10 +73,11 @@ fun CalculatorScreen() {
             val result = CalculatorEngine.calculate(previousValue!!, current, pendingOperation!!)
             displayValue = CalculatorEngine.formatResult(result)
             previousValue = result
-            expressionLine = "${formatForDisplay(previousValue!!)} $op "
+            expressionLine = "${CalculatorEngine.formatResult(previousValue!!)} $op "
         } else {
             previousValue = current
-            expressionLine = "${formatForDisplay(current)} $op "
+            // Usar displayValue (ej: "0.2") para no convertir Double→String y evitar 0.20000000...
+            expressionLine = "$displayValue $op "
         }
         pendingOperation = op
         shouldResetDisplay = true
@@ -88,7 +89,7 @@ fun CalculatorScreen() {
         val op = pendingOperation
         if (op != null) {
             val result = CalculatorEngine.calculate(prev, current, op)
-            expressionLine = "${formatForDisplay(prev)} $op ${formatForDisplay(current)} ="
+            expressionLine = "${formatForDisplay(prev)} $op $displayValue ="
             displayValue = CalculatorEngine.formatResult(result)
             repo.addEntry(expressionLine, displayValue)
             history = repo.getHistory()

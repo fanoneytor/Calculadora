@@ -11,12 +11,14 @@ object CalculatorEngine {
     }
 
     fun formatResult(value: Double): String {
-        return when (value) {
-            value.toLong().toDouble() -> value.toLong().toString()
-            in 1e-6..1e10, in -1e10..-1e-6 ->
-                "%.8g".format(value).replace(',', '.')
-
-            else -> value.toString()
+        return when {
+            value.isNaN() || value.isInfinite() -> "0"
+            value.toLong().toDouble() == value -> value.toLong().toString()
+            else -> {
+                // Evitar notación científica y ceros extra (ej: 0.2 no debe ser 0.20000000...)
+                val s = "%.15g".format(value).replace(',', '.')
+                if ('.' in s) s.trimEnd('0').trimEnd('.').ifEmpty { "0" } else s
+            }
         }
     }
 }
